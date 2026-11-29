@@ -124,8 +124,8 @@ public class ItemSlot extends Button {
 	protected void layout() {
 		super.layout();
 		
-		sprite.x = x + margin.left + (width - sprite.width - (margin.left + margin.right)) / 2f;
-		sprite.y = y + margin.top + (height - sprite.height - (margin.top + margin.bottom)) / 2f;
+		sprite.x = x + margin.left + (width - sprite.width() - (margin.left + margin.right)) / 2f; //curio mod：改用缩放感知的 width() 以兼容奇物图标
+		sprite.y = y + margin.top + (height - sprite.height() - (margin.top + margin.bottom)) / 2f; //curio mod：同理
 		PixelScene.align(sprite);
 		
 		if (status != null) {

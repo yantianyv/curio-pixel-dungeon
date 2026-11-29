@@ -53,6 +53,8 @@ import com.shatteredpixel.shatteredpixeldungeon.items.armor.ClothArmor;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CloakOfShadows;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.HolyTome;
 import com.shatteredpixel.shatteredpixeldungeon.items.bags.VelvetPouch;
+import com.shatteredpixel.shatteredpixeldungeon.items.curios.CurioHolder;
+import com.shatteredpixel.shatteredpixeldungeon.items.curios.CurioChoice;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Food;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfHealing;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfInvisibility;
@@ -110,6 +112,9 @@ public enum HeroClass {
 
 		new VelvetPouch().collect();
 		Dungeon.LimitedDrops.VELVET_POUCH.drop();
+
+		new CurioHolder().collect(); //curio mod：新档自动获得奇物容器
+		CurioChoice.offer(1); //curio mod：临时用获取流程发放测试奇物，来源接入后移除
 
 		Waterskin waterskin = new Waterskin();
 		waterskin.collect();

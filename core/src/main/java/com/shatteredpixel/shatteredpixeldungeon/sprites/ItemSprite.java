@@ -28,6 +28,7 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.items.Gold;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.items.curios.Curio;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
@@ -55,6 +56,9 @@ public class ItemSprite extends MovieClip {
 	private static final float DROP_INTERVAL = 0.4f;
 	
 	public Heap heap;
+	
+	//curio mod：当前是否正显示奇物图标（用于复用 sprite 时还原贴图与缩放）
+	private boolean curioView = false;
 	
 	private Glowing glowing;
 	//FIXME: a lot of this emitter functionality isn't very well implemented.
@@ -199,6 +203,25 @@ public class ItemSprite extends MovieClip {
 	}
 
 	public ItemSprite view( Item item ){
+		//curio mod：奇物使用独立图集渲染，通用 16px 槽位中按 GENERIC_SCALE 缩放
+		if (item instanceof Curio){
+			curioView = true;
+			texture( CurioSpriteSheet.TEXTURE );
+			scale.set( CurioSpriteSheet.GENERIC_SCALE );
+			frame( CurioSpriteSheet.film.get( item.image() ) );
+			glow( item.glowing() );
+			Emitter emitter = item.emitter();
+			if (emitter != null && parent != null) {
+				emitter.pos( this );
+				parent.add( emitter );
+				this.emitter = emitter;
+			}
+			return this;
+		} else if (curioView) {
+			curioView = false;
+			texture( Assets.Sprites.ITEMS );
+			scale.set( 1f );
+		}
 		view(item.image(), item.glowing());
 		Emitter emitter = item.emitter();
 		if (emitter != null && parent != null) {
