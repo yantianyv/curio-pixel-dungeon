@@ -23,6 +23,17 @@ android {
         targetSdkVersion appAndroidTargetSDK
     }
 
+    //curio mod：发布签名。key.jks 由 build.bat 临时解密/创建，密码经环境变量传入；
+    //key.jks 不存在时（普通开发构建）不启用签名配置，assembleDebug 等不受影响
+    signingConfigs {
+        release {
+            storeFile file("key/key.jks")
+            storePassword System.getenv("PASSWORD")
+            keyAlias "curio-pixel-dungeon"
+            keyPassword System.getenv("PASSWORD")
+        }
+    }
+
     buildTypes {
         debug {
             applicationIdSuffix ".indev"
@@ -33,6 +44,10 @@ android {
             }
         }
         release {
+            //curio mod：仅当 build.bat 解密出 key.jks 时才签名
+            if (file("key/key.jks").exists()) {
+                signingConfig signingConfigs.release
+            }
 
             //These lines enable R8, which is a code shrinker/optimizer/obfuscator.
             //This makes release APKs smaller and more efficient, but also makes debugging trickier
